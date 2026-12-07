@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>하루 쌀먹 11,504원 찍고, 설문 9곳만 남긴 이유</title>
+<meta name="description" content="설문 패널 9곳 세팅부터 매일 18:30 자동 출석·설문 순회까지 AI 비서에게 맡긴 실제 기록. 바로 붙여넣는 프롬프트 1종과 추천 링크 9곳.">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:title" content="하루 쌀먹 11,504원 찍고, 설문 9곳만 남긴 이유">
+<meta property="og:description" content="설문 9곳 세팅 + 매일 18:30 자동 순회. AI 비서에게 맡긴 실제 기록과 복사 버튼 하나짜리 프롬프트.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#f5f6f8;
+    --bg-2:#ffffff;
+    --card:#ffffff;
+    --card-2:#f9fafb;
+    --text:#11151c;
+    --text-2:#3d4652;
+    --muted:#6b7480;
+    --line:#e3e7ec;
+    --line-2:#eef1f4;
+    --accent:#0e9f6e;
+    --accent-ink:#ffffff;
+    --accent-soft:#e6f7f0;
+    --gold:#b7791f;
+    --gold-soft:#fdf5e3;
+    --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06);
+    --radius:18px;
+    --max:760px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b0f14;
+      --bg-2:#0f141b;
+      --card:#141a22;
+      --card-2:#111720;
+      --text:#eef2f7;
+      --text-2:#c3ccd8;
+      --muted:#8d98a7;
+      --line:#232c38;
+      --line-2:#1b232d;
+      --accent:#3ddc97;
+      --accent-ink:#06281c;
+      --accent-soft:#12291f;
+      --gold:#f2c14e;
+      --gold-soft:#2a2313;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.35);
+    }
+  }
+  html[data-theme="light"]{
+    --bg:#f5f6f8;--bg-2:#ffffff;--card:#ffffff;--card-2:#f9fafb;
+    --text:#11151c;--text-2:#3d4652;--muted:#6b7480;--line:#e3e7ec;--line-2:#eef1f4;
+    --accent:#0e9f6e;--accent-ink:#ffffff;--accent-soft:#e6f7f0;--gold:#b7791f;--gold-soft:#fdf5e3;
+    --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06);
+  }
+  html[data-theme="dark"]{
+    --bg:#0b0f14;--bg-2:#0f141b;--card:#141a22;--card-2:#111720;
+    --text:#eef2f7;--text-2:#c3ccd8;--muted:#8d98a7;--line:#232c38;--line-2:#1b232d;
+    --accent:#3ddc97;--accent-ink:#06281c;--accent-soft:#12291f;--gold:#f2c14e;--gold-soft:#2a2313;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+
+  /* header */
+  .top{
+    position:sticky;top:0;z-index:30;
+    backdrop-filter:saturate(160%) blur(14px);
+    -webkit-backdrop-filter:saturate(160%) blur(14px);
+    background:var(--bg);
+    background:color-mix(in srgb, var(--bg) 82%, transparent);
+    border-bottom:1px solid var(--line-2);
+  }
+  .top-in{display:flex;align-items:center;justify-content:space-between;height:56px}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:750;font-size:15px;letter-spacing:-.02em}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .theme-btn{
+    width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+    background:var(--card);color:var(--text-2);font-size:15px;cursor:pointer;
+    display:grid;place-items:center;transition:transform .15s ease, background .2s;
+  }
+  .theme-btn:active{transform:scale(.94)}
+
+  /* hero */
+  .hero{padding:44px 0 8px}
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:12.5px;font-weight:650;color:var(--accent);
+    background:var(--accent-soft);border:1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+    padding:5px 11px;border-radius:999px;letter-spacing:-.01em;
+  }
+  .badge .live{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  h1{
+    font-size:clamp(24px,6.9vw,38px);
+    line-height:1.22;letter-spacing:-.045em;font-weight:820;
+    margin:16px 0 14px;
+  }
+  h1 .hl{
+    color:var(--accent);
+    background:linear-gradient(transparent 62%, var(--accent-soft) 62%);
+    padding:0 2px;
+  }
+  .lead{color:var(--text-2);font-size:16.5px;margin:0 0 14px;max-width:34em}
+  .lead b{color:var(--text);font-weight:700}
+  .hero-note{
+    font-size:12.5px;line-height:1.6;color:var(--muted);
+    border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:0 0 22px;max-width:38em;
+  }
+  .cta-row{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border-radius:14px;padding:14px 20px;font-size:15.5px;font-weight:720;
+    text-decoration:none;border:1px solid transparent;cursor:pointer;
+    transition:transform .12s ease, box-shadow .2s ease, background .2s;
+  }
+  .btn:active{transform:scale(.98)}
+  .copy:focus-visible,.theme-btn:focus-visible,.pcard:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
+  .btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 6px 18px color-mix(in srgb, var(--accent) 28%, transparent)}
+  .btn-ghost{background:var(--card);color:var(--text);border-color:var(--line);box-shadow:var(--shadow)}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:28px 0 6px}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:13px 8px;text-align:center;
+  }
+  .stat .k{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:-.02em}
+  .stat .v{font-size:clamp(15px,4.4vw,21px);font-weight:800;letter-spacing:-.04em;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .stat.money .v{color:var(--accent)}
+
+  /* section */
+  section{padding:38px 0;scroll-margin-top:70px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+  h2{font-size:clamp(20px,5.6vw,25px);letter-spacing:-.035em;font-weight:800;margin:0}
+  .sec-no{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+  .sec-sub{color:var(--muted);font-size:14.5px;margin:6px 0 20px}
+
+  /* proof */
+  .proof{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .proof-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line-2)}
+  .proof-row:last-of-type{border-bottom:0}
+  .proof-row .l{min-width:0}
+  .proof-row .t{font-weight:700;font-size:14.5px;letter-spacing:-.02em}
+  .proof-row .d{font-size:12.5px;color:var(--muted);margin-top:1px}
+  .proof-row .a{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+  .bar{height:6px;border-radius:99px;background:var(--line-2);overflow:hidden;display:flex;margin:14px 0 10px}
+  .bar i{display:block;height:100%}
+  .bar .b1{width:25.8%;background:color-mix(in srgb, var(--accent) 55%, transparent)}
+  .bar .b2{width:74.2%;background:var(--accent)}
+  .proof-total{display:flex;align-items:baseline;justify-content:space-between;margin-top:6px;padding-top:14px;border-top:1px dashed var(--line)}
+  .proof-total .lab{font-size:13px;color:var(--muted);font-weight:600}
+  .proof-total .num{font-size:clamp(24px,7vw,30px);font-weight:850;letter-spacing:-.04em;color:var(--accent);font-variant-numeric:tabular-nums}
+  .caption{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.55}
+
+  /* prompt card */
+  .prompt{
+    background:var(--card);border:1px solid color-mix(in srgb,var(--accent) 34%,var(--line));
+    border-radius:var(--radius);
+    padding:24px 20px;box-shadow:var(--shadow);margin-bottom:14px;position:relative;overflow:hidden;
+  }
+  .prompt::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 30%,transparent))}
+  .p-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .p-no{
+    font-size:11.5px;font-weight:800;letter-spacing:.02em;
+    background:var(--text);color:var(--bg-2);padding:4px 9px;border-radius:8px;
+    font-variant-numeric:tabular-nums;
+  }
+  .p-tag{font-size:12px;font-weight:650;color:var(--muted)}
+  .p-title{font-size:clamp(20px,5.4vw,24px);font-weight:820;letter-spacing:-.035em;margin:0 0 8px;line-height:1.3}
+  .p-desc{font-size:14px;color:var(--text-2);margin:0 0 14px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+  .chip{font-size:11.5px;font-weight:650;color:var(--text-2);background:var(--card-2);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
+  .copy{
+    width:100%;border:0;border-radius:13px;padding:17px 18px;
+    background:var(--accent);color:var(--accent-ink);
+    font-size:16.5px;font-weight:800;letter-spacing:-.02em;
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    cursor:pointer;font-family:inherit;
+    transition:transform .12s ease, filter .2s;
+    box-shadow:0 6px 18px color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+  .copy:active{transform:scale(.985)}
+  .copy.done{filter:saturate(.6) brightness(1.05)}
+  .copy .ico{font-size:17px;line-height:1}
+  details.preview{margin-top:12px;border-top:1px solid var(--line-2);padding-top:10px}
+  details.preview summary{font-size:13px;color:var(--muted);cursor:pointer;font-weight:650;list-style:none;display:flex;align-items:center;gap:6px}
+  details.preview summary::-webkit-details-marker{display:none}
+  details.preview summary::before{content:"›";display:inline-block;transition:transform .2s;font-size:16px;line-height:1}
+  details.preview[open] summary::before{transform:rotate(90deg)}
+  .pre{
+    margin:10px 0 0;padding:14px;border-radius:12px;background:var(--card-2);
+    border:1px solid var(--line-2);font-size:12.5px;line-height:1.75;color:var(--text-2);
+    max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-word;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Apple SD Gothic Neo",monospace;
+  }
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:1fr;gap:10px;margin-top:6px}
+  .step{display:flex;gap:12px;align-items:flex-start;background:var(--card-2);border:1px solid var(--line-2);border-radius:13px;padding:13px 14px}
+  .step .n{
+    flex:0 0 24px;height:24px;border-radius:50%;background:var(--card);border:1px solid var(--line);
+    display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--accent)
+  }
+  .step p{margin:0;font-size:13.5px;color:var(--text-2);line-height:1.55}
+  .step b{color:var(--text)}
+
+  /* panels */
+  .panel-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+  .panel-head h3{font-size:15px;margin:0;letter-spacing:-.02em;font-weight:750}
+  .panel-head span{font-size:12px;color:var(--muted)}
+  .plist{display:flex;flex-direction:column;gap:8px}
+  .pcard{
+    display:flex;align-items:center;gap:12px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:13px 14px;text-decoration:none;
+    transition:border-color .2s, transform .12s;
+  }
+  .pcard:active{transform:scale(.99)}
+  .pcard .rank{
+    flex:0 0 26px;height:26px;border-radius:9px;display:grid;place-items:center;
+    background:var(--card-2);border:1px solid var(--line);
+    font-size:12px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;
+  }
+  .pcard.top .rank{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .pcard .body{flex:1;min-width:0}
+  .pcard .name{font-size:14.5px;font-weight:750;letter-spacing:-.02em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .pcard .benefit{font-size:12px;color:var(--muted);margin-top:1px}
+  .pcard .go{font-size:12px;color:var(--accent);font-weight:750;white-space:nowrap}
+  .pcard.top{border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+  .mini{font-size:10.5px;font-weight:800;color:var(--gold);background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 25%,transparent);padding:2px 6px;border-radius:6px;letter-spacing:0}
+  .pnote{font-size:12.5px;color:var(--muted);margin:12px 0 0;line-height:1.6}
+  .pnote b{color:var(--text-2)}
+
+  /* notice / faq */
+  .notice{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;box-shadow:var(--shadow);
+  }
+  .notice h3{margin:0 0 8px;font-size:16px;letter-spacing:-.03em}
+  .notice p{margin:0;font-size:14px;color:var(--text-2)}
+  .notice .mail{
+    display:inline-flex;align-items:center;gap:8px;margin-top:14px;
+    background:var(--accent-soft);color:var(--accent);font-weight:750;font-size:13.5px;
+    padding:9px 14px;border-radius:11px;text-decoration:none;
+  }
+  details.faq{border-bottom:1px solid var(--line);padding:14px 0}
+  details.faq:last-child{border-bottom:0}
+  details.faq summary{cursor:pointer;font-size:14.5px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px;letter-spacing:-.02em}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";color:var(--muted);font-weight:600}
+  details.faq[open] summary::after{content:"–"}
+  details.faq p{margin:10px 0 0;font-size:13.5px;color:var(--text-2);line-height:1.7}
+
+  footer{padding:34px 0 46px;border-top:1px solid var(--line-2);margin-top:14px}
+  footer p{margin:0 0 8px;font-size:11.5px;color:var(--muted);line-height:1.7}
+  footer .sig{font-size:12.5px;color:var(--text-2);font-weight:700;margin-bottom:6px}
+
+  /* toast */
+  #toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+    background:#111820;color:#f4f8fb;border:1px solid rgba(255,255,255,.12);
+    padding:13px 18px;border-radius:14px;font-size:14px;font-weight:700;letter-spacing:-.02em;
+    box-shadow:0 12px 34px rgba(0,0,0,.4);opacity:0;pointer-events:none;
+    transition:opacity .22s ease, transform .22s ease;z-index:60;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    max-width:calc(100vw - 32px);text-align:center;line-height:1.45;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  #toast .tick{color:#3ddc97;font-weight:900}
+
+  @media (min-width:640px){
+    .steps{grid-template-columns:repeat(3,1fr)}
+    .hero{padding:60px 0 10px}
+    section{padding:46px 0}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand"><span class="dot"></span>쌀먹 루틴 · 설문 9곳</div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="다크 모드 전환">◐</button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <span class="badge"><span class="live"></span>2026.12.07 실제 정산 기준</span>
+      <h1>하루 쌀먹 <span class="hl">11,504원</span> 찍고,<br>설문 9곳만 떼서 정리했습니다</h1>
+      <p class="lead">
+        설문 패널 <b>9곳</b> 세팅부터 매일 <b>18:30 자동 순회</b>까지, 전부 AI 비서에게 맡겼습니다.
+        제가 한 건 “설문 알아서 다 해줘” 한 줄. 아래 프롬프트 하나를 복사해 붙여넣으면 똑같이 시작됩니다.
+      </p>
+      <p class="hero-note">
+        11,504원 = 설문 첫날 적립 2,967원 + 앱테크·초대권 정산 8,537원.
+        실제로 적립·입금 확인된 금액만 셌고, 매일 나오는 금액이 아닙니다.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#copy">📋 프롬프트 복사하기</a>
+        <a class="btn btn-ghost" href="#proof">얼마 벌었는지 보기</a>
+      </div>
+      <div class="stats">
+        <div class="stat money"><div class="k">하루 확정 수익</div><div class="v">11,504원</div></div>
+        <div class="stat"><div class="k">설문 패널</div><div class="v">9곳</div></div>
+        <div class="stat"><div class="k">매일 순회</div><div class="v">18:30</div></div>
+      </div>
+    </section>
+
+    <!-- PROOF -->
+    <section id="proof">
+      <div class="sec-head"><h2>11,504원은 어디서 나왔나</h2><span class="sec-no">PROOF</span></div>
+      <p class="sec-sub">한 건도 부풀리지 않고, 실제로 입금·적립된 것만 적었습니다.</p>
+
+      <div class="proof">
+        <div class="proof-row">
+          <div class="l">
+            <div class="t">설문 패널 첫날 적립</div>
+            <div class="d">신규 9곳 가입 혜택·출석·설문 참여분 (기존 패널 포함)</div>
+          </div>
+          <div class="a">2,967원</div>
+        </div>
+        <div class="proof-row">
+          <div class="l">
+            <div class="t">앱테크 · 초대권 정산</div>
+            <div class="d">업비트 STABLE 퀴즈 1,017원 + 번개장터 피클 초대권 4건 7,520원</div>
+          </div>
+          <div class="a">8,537원</div>
+        </div>
+
+        <div class="bar" aria-hidden="true">
+          <i class="b1"></i><i class="b2"></i>
+        </div>
+        <div class="proof-total">
+          <span class="lab">합계 · 확정</span>
+          <span class="num">11,504원</span>
+        </div>
+        <p class="caption">
+          ※ 설문만 보면 첫날 2,967원입니다. 나머지 8,537원은 그날 함께 정산된 앱테크·초대권 몫이고,
+          매일 반복되는 금액이 아닙니다. 설문은 패널마다 적립 시점이 달라 이후에 들어오는 금액은 별도입니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- COPY -->
+    <section id="copy">
+      <div class="sec-head"><h2>버튼 한 번, 프롬프트 복사</h2><span class="sec-no">COPY</span></div>
+      <p class="sec-sub">복사한 뒤 피클(또는 쓰는 AI 비서) 채팅창에 그대로 붙여넣고 “시작해”라고 하면 됩니다.</p>
+
+      <article class="prompt">
+        <div class="p-top"><span class="p-no">PROMPT</span><span class="p-tag">설문 9곳 자동 세팅</span></div>
+        <h3 class="p-title">설문 9곳 가입 + 매일 18:30 자동 순회</h3>
+        <p class="p-desc">
+          가입할 패널 9곳과 제 추천 링크가 프롬프트 안에 그대로 들어 있습니다.
+          매일 18:30에 9곳을 돌면서 출석체크와 새 설문을 확인하고, 오늘 할 일만 세 줄로 보고합니다.
+          설문 응답과 본인인증은 제가 직접 합니다.
+        </p>
+        <div class="chips">
+          <span class="chip">추천 링크 9곳 포함</span>
+          <span class="chip">매일 18:30 순회</span>
+          <span class="chip">응답·인증은 본인</span>
+          <span class="chip">돈 나가는 건 사전 확인</span>
+        </div>
+        <button class="copy" type="button" data-src="p1" data-label="PROMPT 복사">
+          <span class="ico">📋</span><span class="txt">PROMPT 복사</span>
+        </button>
+        <details class="preview">
+          <summary>프롬프트 전문 미리보기</summary>
+          <pre class="pre" id="pre1"></pre>
+        </details>
+      </article>
+
+      <div class="steps">
+        <div class="step"><div class="n">1</div><p><b>복사</b> 버튼을 누릅니다.</p></div>
+        <div class="step"><div class="n">2</div><p>피클 채팅창에 <b>붙여넣기</b> 합니다.</p></div>
+        <div class="step"><div class="n">3</div><p>“시작해”라고 <b>한마디</b>만 하면 됩니다.</p></div>
+      </div>
+
+      <p class="pnote">
+        <b>적립은 쌀먹 대시보드에 쌓입니다.</b> 누적·오늘·패널별로 보이게 해두면,
+        매일 18:30 보고를 그대로 옮기기만 하면 됩니다. 숫자가 한 화면에 보이니까
+        “오늘 했나”를 다시 확인할 일이 없습니다.
+      </p>
+    </section>
+
+    <!-- PANELS -->
+    <section id="panels">
+      <div class="sec-head"><h2>설문 패널 9곳 추천 링크</h2><span class="sec-no">PANELS</span></div>
+      <p class="sec-sub">추천 혜택이 큰 순서입니다. 가입할 때 아래 링크로 들어가면 서로 적립됩니다.</p>
+
+      <div class="plist">
+        <a class="pcard top" href="https://www.nownsurvey.com/?WKEWSW8C" target="_blank" rel="noopener">
+          <span class="rank">1</span>
+          <span class="body">
+            <span class="name">나우앤서베이 <span class="mini">추천 3,000캐시</span></span>
+            <span class="benefit">추천코드 WKEWSW8C</span>
+          </span>
+          <span class="go">열기 →</span>
+        </a>
+        <a class="pcard top" href="https://www.panel.co.kr" target="_blank" rel="noopener">
+          <span class="rank">2</span>
+          <span class="body">
+            <span class="name">엠브레인 패널파워 <span class="mini">추천 1,000원</span></span>
+            <span class="benefit">추천인 아이디 sky040106</span>
+          </span>
+          <span class="go">열기 →</span>
+        </a>
+        <a class="pcard" href="http://www.panel-queen.com/content/09_01.php?recomMid=sky040106" target="_blank" rel="noopener">
+          <span class="rank">3</span>
+          <span class="body">
+            <span class="name">패널퀸 <span class="mini">추천 500P</span></span>
+            <span class="benefit">추천인 sky040106 · 매일 출석왕 1P</span>
+          </span>
+          <span class="go">열기 →</span>
+        </a>
+        <a class="pcard" href="https://kiwisurvey.kr/signup/gate?kiwiReferralCode=puSIVoByG4" target="_blank" rel="noopener">
+          <span class="rank">4</span>
+          <span class="body">
+            <span class="name">키위서베이 <span class="mini">추천 300P + 축하 500P</span></span>
+            <span class="benefit">추천코드 puSIVoByG4 · 매일 출석 10P</span>
+          </span>
+          <span class="go">열기 →</span>
+        </a>
+        <a class="pcard" href="https://new.smartpanel.kr/login/useterm?recom_id=m8lvIwShBz9SVZmPiTxvyA%3D%3D" target="_blank" rel="noopener">
+          <span class="rank">5</span>
+          <span class="body">
+            <span class="name">스마트패널 <span class="mini">전용 추천 링크</span></span>
+            <span class="benefit">암호화된 추천 링크로 연결됩니다</span>
+          </span>
+          <span class="go">열기 →</span>
+        </a>
+        <a class="pcard" href="https://www.heypoll.co.kr/sign-up" target="_blank" rel="noopener">
+          <span class="rank">6</span>
+          <span class="body">
+            <span class="name">헤이폴</span>
+            <span class="benefit">추천코드 bLjGheM</span>
+          </span>
+          <span class="go">열기 →</span>
+        </a>
+        <a class="pcard" href="https://www.tpanel.kr/?JoinKey=3D39518F" target="_blank" rel="noopener">
+          <span class="rank">7</span>
+          <span class="body">
+            <span class="name">티패널</span>
+            <span class="benefit">추천코드 3D39518F</span>
+          </span>
+          <span class="go">열기 →</span>
+        </a>
+        <a class="pcard" href="https://www.dooit.co.kr/banner/ref/sky040106" target="_blank" rel="noopener">
+          <span class="rank">8</span>
+          <span class="body">
+            <span class="name">두잇서베이</span>
+            <span class="benefit">추천 링크 · 추천인 sky040106</span>
+          </span>
+          <span class="go">열기 →</span>
+        </a>
+        <a class="pcard" href="https://panel.gallup.co.kr" target="_blank" rel="noopener">
+          <span class="rank">9</span>
+          <span class="body">
+            <span class="name">한국갤럽패널</span>
+            <span class="benefit">가입 시 추천인 아이디 flslwl1234</span>
+          </span>
+          <span class="go">열기 →</span>
+        </a>
+      </div>
+
+      <p class="pnote">
+        <b>참고:</b> 추천 혜택은 패널 이벤트·정책에 따라 바뀌고, 지급 시점도 패널마다 다릅니다.
+        가입 화면에 추천코드 입력란이 없으면 코드 없이 가입해도 됩니다.
+        현금이 나가는 가입이나 유료 설문은 하지 마세요.
+      </p>
+    </section>
+
+    <!-- NOTICE -->
+    <section id="ask">
+      <div class="notice">
+        <h3>한국리서치 500원 초대장</h3>
+        <p>
+          한국리서치 MS패널은 500원 초대장으로 시작합니다.
+          초대장을 받아 가입하고 1·2차 기초조사까지 마치면 양쪽에 500원씩 들어옵니다.
+          필요하시면 댓글이나 DM 주세요. 남는 수량만 순서대로 드립니다.
+        </p>
+        <span class="mail">💬 댓글 / DM으로 “초대장 주세요”</span>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="sec-head"><h2>해보기 전에 알아둘 것</h2><span class="sec-no">Q&amp;A</span></div>
+      <details class="faq">
+        <summary>진짜 11,504원 다 들어왔나요?</summary>
+        <p>네. 설문 적립 2,967원, 업비트 45 STABLE(1,017원), 번개장터 초대권 4건(7,520원)이 각각 적립·입금 확인된 금액입니다. 다만 이 중 설문으로 나온 건 2,967원이고, 나머지는 그날 함께 정산된 앱테크·초대권 몫입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>AI가 설문 응답까지 다 해주나요?</summary>
+        <p>아니요. 9곳 모두 약관에서 대리·자동 응답을 금지하고 있습니다. 18:30 순회는 출석체크, 새 설문 확인, 설문 링크·보상 정리까지이고 실제 응답과 본인인증은 제가 직접 합니다. 그래서 “알아서 다 해준다”보다 “귀찮은 확인·정리를 대신해준다”가 정확합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>하루에 얼마나 걸리나요?</summary>
+        <p>처음 9곳 가입하고 본인인증하는 데 1~2시간이 걸립니다. 그다음부터는 18:30 보고를 확인하고 설문 몇 개 응답하는 정도로 20~30분입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>누구나 똑같이 벌 수 있나요?</summary>
+        <p>아니요. 패널마다 가입 혜택과 설문 수가 다르고, 첫날 금액은 가입 혜택이 몰린 결과입니다. 위 금액은 제가 실제로 받은 기록이고, 같은 결과를 보장하지 않습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>추천 링크로 가입하면 누가 이득인가요?</summary>
+        <p>가입하는 분도 가입 혜택을 받고, 소개한 쪽도 적립됩니다. 혜택이 없는 패널은 코드를 넣지 않아도 됩니다.</p>
+      </details>
+      <details class="faq">
+        <summary>개인정보는 안전한가요?</summary>
+        <p>이 페이지에는 이름·연락처·주소·계좌번호 같은 개인정보를 넣지 않았습니다. 패널 가입 시 본인인증은 각 사이트에서 직접 하시면 됩니다.</p>
+      </details>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="sig">쌀먹 루틴 · 2026.12.07 기준 기록</p>
+    <p>이 페이지의 수익은 작성자가 실제로 적립·정산받은 금액이며, 개인의 환경에 따라 결과는 달라집니다. 설문 참여는 각 사이트의 이용약관을 따릅니다.</p>
+    <p>일부 링크는 추천(소개) 링크로, 이를 통해 가입 시 작성자에게 소정의 적립이 발생할 수 있습니다. 가입 비용은 없습니다.</p>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"><span class="tick">✓</span><span id="toastMsg">복사 완료! 피클에 붙여넣기 하세요</span></div>
+
+<!-- ===== 프롬프트 원문 (화면에 그리지 않고 복사용으로만 사용) ===== -->
+<script type="text/plain" id="p1">너는 내 설문 패널(앱테크) 운영 비서야. 매일 18:30에 아래 루틴대로 돌리고, 끝나면 숫자로만 보고해.
+
+[매일 18:30 루틴]
+1. 내가 가입한 설문 패널 9곳을 순서대로 확인해. 나우앤서베이 → 엠브레인 패널파워 → 패널퀸 → 키위서베이 → 스마트패널 → 헤이폴 → 티패널 → 두잇서베이 → 한국갤럽패널.
+2. 각 패널에서 세 가지를 봐: (a) 오늘 출석체크가 있는지 (b) 새로 열린 설문이 있는지 (c) 프로필·기초조사 요청이 있는지.
+3. 출석체크처럼 버튼 한 번으로 끝나는 적립은 처리해. 설문은 제목·보상·소요시간·마감·링크만 정리해 알려줘.
+4. 설문 응답은 내가 직접 해. 의견이나 경험을 지어내서 채우지 마. 9곳 모두 약관에서 대리 응답을 금지하고 있어.
+5. 보고는 세 줄로: 오늘 적립한 포인트·캐시 / 새로 열린 설문 몇 건 / 오늘 안에 마감인 것. 적립 내역은 패널별로 남겨서 쌀먹 대시보드에 옮기기 쉽게 정리해.
+
+[내 추천인 링크 — 가입 문의가 오면 이 순서 그대로 보내]
+추천 혜택이 큰 순서야. 상대가 가입하면 나도 적립되고, 상대도 가입 혜택을 받아.
+1) 나우앤서베이 — https://www.nownsurvey.com/?WKEWSW8C (추천코드 WKEWSW8C, 추천 3,000캐시)
+2) 엠브레인 패널파워 — https://www.panel.co.kr (추천인 아이디 sky040106, 추천 1,000원)
+3) 패널퀸 — http://www.panel-queen.com/content/09_01.php?recomMid=sky040106 (추천인 sky040106, 500P)
+4) 키위서베이 — https://kiwisurvey.kr/signup/gate?kiwiReferralCode=puSIVoByG4 (추천코드 puSIVoByG4, 300P + 축하 500P)
+5) 스마트패널 — https://new.smartpanel.kr/login/useterm?recom_id=m8lvIwShBz9SVZmPiTxvyA%3D%3D (전용 추천 링크)
+6) 헤이폴 — https://www.heypoll.co.kr/sign-up (추천코드 bLjGheM)
+7) 티패널 — https://www.tpanel.kr/?JoinKey=3D39518F (추천코드 3D39518F)
+8) 두잇서베이 — https://www.dooit.co.kr/banner/ref/sky040106 (추천 링크)
+9) 한국갤럽패널 — https://panel.gallup.co.kr (추천인 아이디 flslwl1234)
+
+[한국리서치]
+한국리서치 MS패널은 500원 초대장으로 초대해. 초대장을 달라는 사람이 오면 나한테 먼저 알려줘.
+
+[규칙]
+- 추천 링크는 위 9개만 써. 다른 사람 코드로 바꾸거나 새로 만들지 마.
+- 상대에게는 "추천 혜택이 큰 순서"라고만 말하고, 내 적립 금액을 과장하지 마.
+- 본인인증(문자·PASS), 로그인, 개인정보 제출은 나한테 먼저 물어봐. 비밀번호와 인증번호는 채팅에 남기지 마.
+- 돈이 나가는 일(유료 설문, 체험단, 결제)은 절대 네 판단으로 하지 마.
+- 매일 같은 시간(18:30)에 돌리고, 실패한 패널은 왜 실패했는지 한 줄로 남겨.
+- 내 이름·전화번호·생일·주소·계좌번호는 채팅에 다시 적지 마.</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 테마 ---------- */
+  var root = document.documentElement;
+  var btn = document.getElementById("themeBtn");
+  var saved = null;
+  try { saved = localStorage.getItem("ssalmeok-theme"); } catch(e){}
+  if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+
+  function isDark(){
+    var attr = root.getAttribute("data-theme");
+    if (attr === "dark") return true;
+    if (attr === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function syncIcon(){ btn.textContent = isDark() ? "☀" : "◐"; }
+  syncIcon();
+
+  btn.addEventListener("click", function(){
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("ssalmeok-theme", next); } catch(e){}
+    syncIcon();
+  });
+  if (window.matchMedia){
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    var onChange = function(){ if(!root.getAttribute("data-theme")) syncIcon(); };
+    if (mq.addEventListener) mq.addEventListener("change", onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  }
+
+  /* ---------- 토스트 ---------- */
+  var toast = document.getElementById("toast");
+  var toastMsg = document.getElementById("toastMsg");
+  var toastTimer = null;
+  function showToast(msg){
+    toastMsg.textContent = msg || "복사 완료! 피클에 붙여넣기 하세요";
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2600);
+  }
+
+  /* ---------- 미리보기 채우기 ---------- */
+  function readPrompt(id){
+    var el = document.getElementById(id);
+    return el ? el.textContent.trim() : "";
+  }
+  document.getElementById("pre1").textContent = readPrompt("p1");
+
+  /* ---------- 클립보드 ---------- */
+  function legacyCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "-9999px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, done, fail){
+    if (navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ legacyCopy(text) ? done() : fail(); });
+    } else {
+      legacyCopy(text) ? done() : fail();
+    }
+  }
+
+  var buttons = document.querySelectorAll(".copy");
+  Array.prototype.forEach.call(buttons, function(b){
+    var label = b.getAttribute("data-label") || "복사";
+    var txt = b.querySelector(".txt");
+    var ico = b.querySelector(".ico");
+    b.addEventListener("click", function(){
+      var text = readPrompt(b.getAttribute("data-src"));
+      if (!text){ showToast("복사할 내용을 찾지 못했어요"); return; }
+
+      copyText(text, function(){
+        showToast("복사 완료! 피클에 붙여넣기 하세요");
+        txt.textContent = "복사 완료!";
+        ico.textContent = "✓";
+        b.classList.add("done");
+        setTimeout(function(){
+          txt.textContent = label;
+          ico.textContent = "📋";
+          b.classList.remove("done");
+        }, 2200);
+      }, function(){
+        showToast("자동 복사가 안 됐어요. 미리보기를 길게 눌러 복사해 주세요");
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
