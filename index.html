@@ -125,7 +125,6 @@
   .btn:active{transform:scale(.98)}
   .copy:focus-visible,.theme-btn:focus-visible,.pcard:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
   .btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 6px 18px color-mix(in srgb, var(--accent) 28%, transparent)}
-  .btn-ghost{background:var(--card);color:var(--text);border-color:var(--line);box-shadow:var(--shadow)}
 
   /* stats */
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:28px 0 6px}
@@ -143,22 +142,6 @@
   h2{font-size:clamp(20px,5.6vw,25px);letter-spacing:-.035em;font-weight:800;margin:0}
   .sec-no{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
   .sec-sub{color:var(--muted);font-size:14.5px;margin:6px 0 20px}
-
-  /* proof */
-  .proof{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
-  .proof-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line-2)}
-  .proof-row:last-of-type{border-bottom:0}
-  .proof-row .l{min-width:0}
-  .proof-row .t{font-weight:700;font-size:14.5px;letter-spacing:-.02em}
-  .proof-row .d{font-size:12.5px;color:var(--muted);margin-top:1px}
-  .proof-row .a{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
-  .bar{height:6px;border-radius:99px;background:var(--line-2);overflow:hidden;display:flex;margin:14px 0 10px}
-  .bar i{display:block;height:100%}
-  .bar .b1{width:25.8%;background:color-mix(in srgb, var(--accent) 55%, transparent)}
-  .bar .b2{width:74.2%;background:var(--accent)}
-  .proof-total{display:flex;align-items:baseline;justify-content:space-between;margin-top:6px;padding-top:14px;border-top:1px dashed var(--line)}
-  .proof-total .lab{font-size:13px;color:var(--muted);font-weight:600}
-  .proof-total .num{font-size:clamp(24px,7vw,30px);font-weight:850;letter-spacing:-.04em;color:var(--accent);font-variant-numeric:tabular-nums}
 
   /* prompt card */
   .prompt{
@@ -239,19 +222,6 @@
   .pnote{font-size:12.5px;color:var(--muted);margin:12px 0 0;line-height:1.6}
   .pnote b{color:var(--text-2)}
 
-  /* notice */
-  .notice{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:20px;box-shadow:var(--shadow);
-  }
-  .notice h3{margin:0 0 8px;font-size:16px;letter-spacing:-.03em}
-  .notice p{margin:0;font-size:14px;color:var(--text-2)}
-  .notice .mail{
-    display:inline-flex;align-items:center;gap:8px;margin-top:14px;
-    background:var(--accent-soft);color:var(--accent);font-weight:750;font-size:13.5px;
-    padding:9px 14px;border-radius:11px;text-decoration:none;
-  }
-
   footer{padding:34px 0 46px;border-top:1px solid var(--line-2);margin-top:14px}
   footer p{margin:0 0 8px;font-size:11.5px;color:var(--muted);line-height:1.7}
   footer .sig{font-size:12.5px;color:var(--text-2);font-weight:700;margin-bottom:6px}
@@ -301,42 +271,11 @@
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#copy">📋 프롬프트 복사하기</a>
-        <a class="btn btn-ghost" href="#proof">얼마 벌었는지 보기</a>
       </div>
       <div class="stats">
         <div class="stat money"><div class="k">하루 확정 수익</div><div class="v">11,504원</div></div>
         <div class="stat"><div class="k">설문 패널</div><div class="v">9곳</div></div>
         <div class="stat"><div class="k">매일 순회</div><div class="v">18:30</div></div>
-      </div>
-    </section>
-
-    <!-- PROOF -->
-    <section id="proof">
-      <div class="sec-head"><h2>11,504원은 어디서 나왔나</h2><span class="sec-no">PROOF</span></div>
-
-      <div class="proof">
-        <div class="proof-row">
-          <div class="l">
-            <div class="t">설문 패널 첫날 적립</div>
-            <div class="d">신규 9곳 가입 혜택·출석·설문 참여분 (기존 패널 포함)</div>
-          </div>
-          <div class="a">2,967원</div>
-        </div>
-        <div class="proof-row">
-          <div class="l">
-            <div class="t">앱테크 · 초대권 정산</div>
-            <div class="d">업비트 STABLE 퀴즈 1,017원 + 번개장터 피클 초대권 4건 7,520원</div>
-          </div>
-          <div class="a">8,537원</div>
-        </div>
-
-        <div class="bar" aria-hidden="true">
-          <i class="b1"></i><i class="b2"></i>
-        </div>
-        <div class="proof-total">
-          <span class="lab">합계 · 확정</span>
-          <span class="num">11,504원</span>
-        </div>
       </div>
     </section>
 
@@ -462,19 +401,6 @@
       </div>
     </section>
 
-    <!-- NOTICE -->
-    <section id="ask">
-      <div class="notice">
-        <h3>한국리서치 500원 초대장</h3>
-        <p>
-          한국리서치 MS패널은 500원 초대장으로 시작합니다.
-          초대장을 받아 가입하고 1·2차 기초조사까지 마치면 양쪽에 500원씩 들어옵니다.
-          필요하시면 댓글이나 DM 주세요. 남는 수량만 순서대로 드립니다.
-        </p>
-        <span class="mail">💬 댓글 / DM으로 “초대장 주세요”</span>
-      </div>
-    </section>
-
   </div>
 </main>
 
@@ -508,9 +434,6 @@
 7) 티패널 — https://www.tpanel.kr/?JoinKey=3D39518F (추천코드 3D39518F)
 8) 두잇서베이 — https://www.dooit.co.kr/banner/ref/sky040106 (추천 링크)
 9) 한국갤럽패널 — https://panel.gallup.co.kr (추천인 아이디 flslwl1234)
-
-[한국리서치]
-한국리서치 MS패널은 500원 초대장으로 초대해. 초대장을 달라는 사람이 오면 나한테 먼저 알려줘.
 
 [규칙]
 - 추천 링크는 위 9개만 써. 다른 사람 코드로 바꾸거나 새로 만들지 마.
