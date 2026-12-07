@@ -23,8 +23,6 @@
     --accent:#0e9f6e;
     --accent-ink:#ffffff;
     --accent-soft:#e6f7f0;
-    --gold:#b7791f;
-    --gold-soft:#fdf5e3;
     --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06);
     --radius:18px;
     --max:760px;
@@ -43,21 +41,19 @@
       --accent:#3ddc97;
       --accent-ink:#06281c;
       --accent-soft:#12291f;
-      --gold:#f2c14e;
-      --gold-soft:#2a2313;
       --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.35);
     }
   }
   html[data-theme="light"]{
     --bg:#f5f6f8;--bg-2:#ffffff;--card:#ffffff;--card-2:#f9fafb;
     --text:#11151c;--text-2:#3d4652;--muted:#6b7480;--line:#e3e7ec;--line-2:#eef1f4;
-    --accent:#0e9f6e;--accent-ink:#ffffff;--accent-soft:#e6f7f0;--gold:#b7791f;--gold-soft:#fdf5e3;
+    --accent:#0e9f6e;--accent-ink:#ffffff;--accent-soft:#e6f7f0;
     --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06);
   }
   html[data-theme="dark"]{
     --bg:#0b0f14;--bg-2:#0f141b;--card:#141a22;--card-2:#111720;
     --text:#eef2f7;--text-2:#c3ccd8;--muted:#8d98a7;--line:#232c38;--line-2:#1b232d;
-    --accent:#3ddc97;--accent-ink:#06281c;--accent-soft:#12291f;--gold:#f2c14e;--gold-soft:#2a2313;
+    --accent:#3ddc97;--accent-ink:#06281c;--accent-soft:#12291f;
     --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box}
@@ -123,7 +119,7 @@
     transition:transform .12s ease, box-shadow .2s ease, background .2s;
   }
   .btn:active{transform:scale(.98)}
-  .copy:focus-visible,.theme-btn:focus-visible,.pcard:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
+  .copy:focus-visible,.theme-btn:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
   .btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 6px 18px color-mix(in srgb, var(--accent) 28%, transparent)}
 
   /* stats */
@@ -194,33 +190,6 @@
   }
   .step p{margin:0;font-size:13.5px;color:var(--text-2);line-height:1.55}
   .step b{color:var(--text)}
-
-  /* panels */
-  .panel-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
-  .panel-head h3{font-size:15px;margin:0;letter-spacing:-.02em;font-weight:750}
-  .panel-head span{font-size:12px;color:var(--muted)}
-  .plist{display:flex;flex-direction:column;gap:8px}
-  .pcard{
-    display:flex;align-items:center;gap:12px;
-    background:var(--card);border:1px solid var(--line);border-radius:14px;
-    padding:13px 14px;text-decoration:none;
-    transition:border-color .2s, transform .12s;
-  }
-  .pcard:active{transform:scale(.99)}
-  .pcard .rank{
-    flex:0 0 26px;height:26px;border-radius:9px;display:grid;place-items:center;
-    background:var(--card-2);border:1px solid var(--line);
-    font-size:12px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;
-  }
-  .pcard.top .rank{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-  .pcard .body{flex:1;min-width:0}
-  .pcard .name{font-size:14.5px;font-weight:750;letter-spacing:-.02em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .pcard .benefit{font-size:12px;color:var(--muted);margin-top:1px}
-  .pcard .go{font-size:12px;color:var(--accent);font-weight:750;white-space:nowrap}
-  .pcard.top{border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
-  .mini{font-size:10.5px;font-weight:800;color:var(--gold);background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 25%,transparent);padding:2px 6px;border-radius:6px;letter-spacing:0}
-  .pnote{font-size:12.5px;color:var(--muted);margin:12px 0 0;line-height:1.6}
-  .pnote b{color:var(--text-2)}
 
   footer{padding:34px 0 46px;border-top:1px solid var(--line-2);margin-top:14px}
   footer p{margin:0 0 8px;font-size:11.5px;color:var(--muted);line-height:1.7}
@@ -318,87 +287,6 @@
         매일 18:30 보고를 그대로 옮기기만 하면 됩니다. 숫자가 한 화면에 보이니까
         “오늘 했나”를 다시 확인할 일이 없습니다.
       </p>
-    </section>
-
-    <!-- PANELS -->
-    <section id="panels">
-      <div class="sec-head"><h2>설문 패널 9곳 추천 링크</h2><span class="sec-no">PANELS</span></div>
-      <p class="sec-sub">추천 혜택이 큰 순서입니다. 가입할 때 아래 링크로 들어가면 서로 적립됩니다.</p>
-
-      <div class="plist">
-        <a class="pcard top" href="https://www.nownsurvey.com/?WKEWSW8C" target="_blank" rel="noopener">
-          <span class="rank">1</span>
-          <span class="body">
-            <span class="name">나우앤서베이 <span class="mini">추천 3,000캐시</span></span>
-            <span class="benefit">추천코드 WKEWSW8C</span>
-          </span>
-          <span class="go">열기 →</span>
-        </a>
-        <a class="pcard top" href="https://www.panel.co.kr" target="_blank" rel="noopener">
-          <span class="rank">2</span>
-          <span class="body">
-            <span class="name">엠브레인 패널파워 <span class="mini">추천 1,000원</span></span>
-            <span class="benefit">추천인 아이디 sky040106</span>
-          </span>
-          <span class="go">열기 →</span>
-        </a>
-        <a class="pcard" href="http://www.panel-queen.com/content/09_01.php?recomMid=sky040106" target="_blank" rel="noopener">
-          <span class="rank">3</span>
-          <span class="body">
-            <span class="name">패널퀸 <span class="mini">추천 500P</span></span>
-            <span class="benefit">추천인 sky040106 · 매일 출석왕 1P</span>
-          </span>
-          <span class="go">열기 →</span>
-        </a>
-        <a class="pcard" href="https://kiwisurvey.kr/signup/gate?kiwiReferralCode=puSIVoByG4" target="_blank" rel="noopener">
-          <span class="rank">4</span>
-          <span class="body">
-            <span class="name">키위서베이 <span class="mini">추천 300P + 축하 500P</span></span>
-            <span class="benefit">추천코드 puSIVoByG4 · 매일 출석 10P</span>
-          </span>
-          <span class="go">열기 →</span>
-        </a>
-        <a class="pcard" href="https://new.smartpanel.kr/login/useterm?recom_id=m8lvIwShBz9SVZmPiTxvyA%3D%3D" target="_blank" rel="noopener">
-          <span class="rank">5</span>
-          <span class="body">
-            <span class="name">스마트패널 <span class="mini">전용 추천 링크</span></span>
-            <span class="benefit">암호화된 추천 링크로 연결됩니다</span>
-          </span>
-          <span class="go">열기 →</span>
-        </a>
-        <a class="pcard" href="https://www.heypoll.co.kr/sign-up" target="_blank" rel="noopener">
-          <span class="rank">6</span>
-          <span class="body">
-            <span class="name">헤이폴</span>
-            <span class="benefit">추천코드 bLjGheM</span>
-          </span>
-          <span class="go">열기 →</span>
-        </a>
-        <a class="pcard" href="https://www.tpanel.kr/?JoinKey=3D39518F" target="_blank" rel="noopener">
-          <span class="rank">7</span>
-          <span class="body">
-            <span class="name">티패널</span>
-            <span class="benefit">추천코드 3D39518F</span>
-          </span>
-          <span class="go">열기 →</span>
-        </a>
-        <a class="pcard" href="https://www.dooit.co.kr/banner/ref/sky040106" target="_blank" rel="noopener">
-          <span class="rank">8</span>
-          <span class="body">
-            <span class="name">두잇서베이</span>
-            <span class="benefit">추천 링크 · 추천인 sky040106</span>
-          </span>
-          <span class="go">열기 →</span>
-        </a>
-        <a class="pcard" href="https://panel.gallup.co.kr" target="_blank" rel="noopener">
-          <span class="rank">9</span>
-          <span class="body">
-            <span class="name">한국갤럽패널</span>
-            <span class="benefit">가입 시 추천인 아이디 flslwl1234</span>
-          </span>
-          <span class="go">열기 →</span>
-        </a>
-      </div>
     </section>
 
   </div>
